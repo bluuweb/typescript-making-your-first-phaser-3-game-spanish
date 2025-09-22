@@ -1,59 +1,44 @@
-# Phaser Vite TypeScript Template
+# 🎮 Tutorial de Phaser 3 - Guía de Aprendizaje
 
-This is a Phaser 3 project template that uses Vite for bundling. It supports hot-reloading for quick development workflow, includes TypeScript support and scripts to generate production-ready builds.
+Este proyecto es un juego completo desarrollado con **Phaser 3** que te ayudará a aprender los conceptos fundamentales del desarrollo de videojuegos web.
 
-**[This Template is also available as a JavaScript version.](https://github.com/phaserjs/template-vite)**
+## 🎯 ¿Qué aprenderás?
 
-### Versions
+- Configuración básica de Phaser 3
+- Manejo de escenas y assets
+- Sistema de físicas Arcade
+- Controles de teclado y entrada del usuario
+- Animaciones de sprites
+- Detección de colisiones
+- Sistema de puntuación
+- Mecánicas básicas de gameplay
 
-This template has been updated for:
+## 📁 Estructura del Proyecto
 
-- [Phaser 3.90.0](https://github.com/phaserjs/phaser)
-- [Vite 6.3.1](https://github.com/vitejs/vite)
-- [TypeScript 5.7.2](https://github.com/microsoft/TypeScript)
+```
+src/
+├── main.ts                    # Punto de entrada de la aplicación
+├── game/
+│   ├── main.ts               # Configuración principal del juego
+│   └── scenes/
+│       └── main-game-scene.ts # Escena principal del juego
+```
 
-![screenshot](screenshot.png)
+## 🛠️ Comandos Útiles
 
-## Requirements
+| Comando         | Descripción                        |
+| --------------- | ---------------------------------- |
+| `npm install`   | Instalar dependencias del proyecto |
+| `npm run dev`   | Iniciar servidor de desarrollo     |
+| `npm run build` | Crear build de producción          |
 
-[Node.js](https://nodejs.org) is required to install dependencies and run scripts via `npm`.
+## 🔧 Conceptos Clave de Phaser 3
 
-## Available Commands
-
-| Command | Description |
-|---------|-------------|
-| `npm install` | Install project dependencies |
-| `npm run dev` | Launch a development web server |
-| `npm run build` | Create a production build in the `dist` folder |
-| `npm run dev-nolog` | Launch a development web server without sending anonymous data (see "About log.js" below) |
-| `npm run build-nolog` | Create a production build in the `dist` folder without sending anonymous data (see "About log.js" below) |
-
-## Writing Code
-
-After cloning the repo, run `npm install` from your project directory. Then, you can start the local development server by running `npm run dev`.
-
-The local development server runs on `http://localhost:8080` by default. Please see the Vite documentation if you wish to change this, or add SSL support.
-
-Once the server is running you can edit any of the files in the `src` folder. Vite will automatically recompile your code and then reload the browser.
-
-## Template Project Structure
-
-We have provided a default project structure to get you started. This is as follows:
-
-## Template Project Structure
-
-We have provided a default project structure to get you started:
-
-| Path                         | Description                                                |
-|------------------------------|------------------------------------------------------------|
-| `index.html`                 | A basic HTML page to contain the game.                     |
-| `public/assets`              | Game sprites, audio, etc. Served directly at runtime.      |
-| `public/style.css`           | Global layout styles.                                      |
-| `src/main.ts`                | Application bootstrap.                                     |
-| `src/game`                   | Folder containing the game code.                           |
-| `src/game/main.ts`           | Game entry point: configures and starts the game.          |
-| `src/game/scenes`            | Folder with all Phaser game scenes.                        | 
-
+| `public/style.css` | Global layout styles. |
+| `src/main.ts` | Application bootstrap. |
+| `src/game` | Folder containing the game code. |
+| `src/game/main.ts` | Game entry point: configures and starts the game. |
+| `src/game/scenes` | Folder with all Phaser game scenes. |
 
 ## Handling Assets
 
@@ -61,98 +46,243 @@ Vite supports loading assets via JavaScript module `import` statements.
 
 This template provides support for both embedding assets and also loading them from a static folder. To embed an asset, you can import it at the top of the JavaScript file you are using it in:
 
-```js
-import logoImg from './assets/logo.png'
+### 1. **Game Config** (Configuración del Juego)
+
+La configuración define las propiedades básicas de tu juego:
+
+```typescript
+const config: Types.Core.GameConfig = {
+  type: Phaser.AUTO, // Renderizado automático (WebGL/Canvas)
+  width: 800, // Ancho del canvas
+  height: 600, // Alto del canvas
+  parent: "game-container", // Elemento HTML contenedor
+  backgroundColor: "#028af8", // Color de fondo
+  scene: [MainGameScene], // Escenas del juego
+  physics: {
+    // Motor de físicas
+    default: "arcade",
+    arcade: {
+      gravity: { x: 0, y: 300 },
+      debug: true,
+    },
+  },
+};
 ```
 
-To load static files such as audio files, videos, etc place them into the `public/assets` folder. Then you can use this path in the Loader calls within Phaser:
+**Conceptos importantes:**
 
-```js
-preload ()
-{
-    //  This is an example of an imported bundled image.
-    //  Remember to import it at the top of this file
-    this.load.image('logo', logoImg);
+- **type**: Determina cómo se renderiza el juego (WebGL es más rápido)
+- **scale**: Controla cómo se adapta el juego a diferentes tamaños de pantalla
+- **physics**: Define qué motor de físicas usar y su configuración
 
-    //  This is an example of loading a static image
-    //  from the public/assets folder:
-    this.load.image('background', 'assets/bg.png');
+### 2. **Scenes** (Escenas)
+
+Una escena representa un estado o pantalla del juego (menú, gameplay, game over).
+
+#### Métodos principales de una escena:
+
+- **`constructor()`**: Se ejecuta al crear la escena
+- **`preload()`**: Carga todos los assets necesarios
+- **`create()`**: Inicializa objetos y configura la escena
+- **`update()`**: Se ejecuta cada frame para lógica continua
+
+```typescript
+export class MainGameScene extends Scene {
+  constructor() {
+    super("Game"); // Nombre de la escena
+  }
+
+  preload() {
+    // Cargar imágenes, sonidos, etc.
+  }
+
+  create() {
+    // Crear objetos, configurar físicas, etc.
+  }
+
+  update() {
+    // Lógica que se ejecuta cada frame
+  }
 }
 ```
 
-When you issue the `npm run build` command, all static assets are automatically copied to the `dist/assets` folder.
+### 3. **Assets** (Recursos)
 
-## Deploying to Production
+Los assets son todos los recursos multimedia del juego:
 
-After you run the `npm run build` command, your code will be built into a single bundle and saved to the `dist` folder, along with any other assets your project imported, or stored in the public assets folder.
+```typescript
+// Imágenes simples
+this.load.image("sky", "sky.png");
 
-In order to deploy your game, you will need to upload *all* of the contents of the `dist` folder to a public facing web server.
-
-## Customizing the Template
-
-### Vite
-
-If you want to customize your build, such as adding plugin (i.e. for loading CSS or fonts), you can modify the `vite/config.*.mjs` file for cross-project changes, or you can modify and/or create new configuration files and target them in specific npm tasks inside of `package.json`. Please see the [Vite documentation](https://vitejs.dev/) for more information.
-
-## About log.js
-
-If you inspect our node scripts you will see there is a file called `log.js`. This file makes a single silent API call to a domain called `gryzor.co`. This domain is owned by Phaser Studio Inc. The domain name is a homage to one of our favorite retro games.
-
-We send the following 3 pieces of data to this API: The name of the template being used (vue, react, etc). If the build was 'dev' or 'prod' and finally the version of Phaser being used.
-
-At no point is any personal data collected or sent. We don't know about your project files, device, browser or anything else. Feel free to inspect the `log.js` file to confirm this.
-
-Why do we do this? Because being open source means we have no visible metrics about which of our templates are being used. We work hard to maintain a large and diverse set of templates for Phaser developers and this is our small anonymous way to determine if that work is actually paying off, or not. In short, it helps us ensure we're building the tools for you.
-
-However, if you don't want to send any data, you can use these commands instead:
-
-Dev:
-
-```bash
-npm run dev-nolog
+// Spritesheets (para animaciones)
+this.load.spritesheet("dude", "dude.png", {
+  frameWidth: 32,
+  frameHeight: 48,
+});
 ```
 
-Build:
+**Tipos de assets:**
 
-```bash
-npm run build-nolog
+- **image**: Imágenes estáticas
+- **spritesheet**: Imágenes con múltiples frames para animación
+- **audio**: Sonidos y música
+- **json**: Datos estructurados
+
+### 4. **Physics** (Físicas)
+
+Phaser 3 incluye varios motores de físicas. En este tutorial usamos **Arcade Physics**:
+
+```typescript
+// Grupo estático (no se mueve, otros objetos colisionan)
+this.platforms = this.physics.add.staticGroup();
+
+// Sprite con físicas dinámicas
+this.player = this.physics.add.sprite(100, 450, "dude");
+
+// Configurar propiedades físicas
+this.player.setBounce(0.2); // Rebote
+this.player.setCollideWorldBounds(true); // No salir del mundo
 ```
 
-Or, to disable the log entirely, simply delete the file `log.js` and remove the call to it in the `scripts` section of `package.json`:
+#### Tipos de grupos físicos:
 
-Before:
+- **StaticGroup**: Objetos inmóviles (plataformas, paredes)
+- **Group**: Objetos que pueden moverse y tener físicas
+- **Sprite**: Objeto individual con físicas
 
-```json
-"scripts": {
-    "dev": "node log.js dev & dev-template-script",
-    "build": "node log.js build & build-template-script"
-},
+#### Tipos de detección:
+
+- **Collider**: Colisión física real (objetos rebotan/se detienen)
+- **Overlap**: Detección de superposición (objetos se atraviesan)
+
+### 5. **Animations** (Animaciones)
+
+Las animaciones se crean usando frames de un spritesheet:
+
+```typescript
+this.anims.create({
+  key: "left", // Nombre de la animación
+  frames: this.anims.generateFrameNumbers(
+    "dude", // Sprite a usar
+    { start: 0, end: 3 }
+  ), // Frames del 0 al 3
+  frameRate: 10, // Velocidad (FPS)
+  repeat: -1, // -1 = infinito
+});
+
+// Reproducir animación
+this.player.anims.play("left", true);
 ```
 
-After:
+### 6. **Input** (Entrada del Usuario)
 
-```json
-"scripts": {
-    "dev": "dev-template-script",
-    "build": "build-template-script"
-},
+Phaser maneja diferentes tipos de entrada:
+
+```typescript
+// Teclas de cursor estándar
+this.cursors = this.input.keyboard.createCursorKeys();
+
+// Teclas individuales
+this.keyW = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.W);
+
+// Verificar si está presionada
+if (this.cursors.left.isDown) {
+  // Hacer algo
+}
 ```
 
-Either of these will stop `log.js` from running. If you do decide to do this, please could you at least join our Discord and tell us which template you're using! Or send us a quick email. Either will be super-helpful, thank you.
+### 7. **Game Objects** (Objetos del Juego)
 
-## Join the Phaser Community!
+#### Tipos principales:
 
-We love to see what developers like you create with Phaser! It really motivates us to keep improving. So please join our community and show-off your work 😄
+- **Image**: Imagen estática
+- **Sprite**: Imagen que puede tener animaciones
+- **Text**: Texto renderizado
+- **Graphics**: Formas dibujadas por código
 
-**Visit:** The [Phaser website](https://phaser.io) and follow on [Phaser Twitter](https://twitter.com/phaser_)<br />
-**Play:** Some of the amazing games [#madewithphaser](https://twitter.com/search?q=%23madewithphaser&src=typed_query&f=live)<br />
-**Learn:** [API Docs](https://newdocs.phaser.io), [Support Forum](https://phaser.discourse.group/) and [StackOverflow](https://stackoverflow.com/questions/tagged/phaser-framework)<br />
-**Discord:** Join us on [Discord](https://discord.gg/phaser)<br />
-**Code:** 2000+ [Examples](https://labs.phaser.io)<br />
-**Read:** The [Phaser World](https://phaser.io/community/newsletter) Newsletter<br />
+```typescript
+// Crear objetos
+this.add.image(400, 300, "sky"); // Imagen
+this.add.text(16, 16, "Score: 0"); // Texto
+this.physics.add.sprite(100, 450, "dude"); // Sprite con físicas
+```
 
-Created by [Phaser Studio](mailto:support@phaser.io). Powered by coffee, anime, pixels and love.
+## 🎮 Mecánicas del Juego
 
-The Phaser logo and characters are &copy; 2011 - 2025 Phaser Studio Inc.
+### Movimiento del Jugador
 
-All rights reserved.
+- **Horizontal**: Teclas de flecha ←→ o A/D
+- **Salto**: Flecha ↑ o W (solo si está en el suelo)
+- **Velocidad**: Se controla con `setVelocityX()` y `setVelocityY()`
+
+### Sistema de Puntuación
+
+- **+10 puntos** por cada estrella recogida
+- El texto se actualiza inmediatamente
+- Cuando se recogen todas las estrellas, aparecen de nuevo
+
+### Progresión de Dificultad
+
+- Cada vez que recoges todas las estrellas, aparece una nueva bomba
+- Las bombas se mueven aleatoriamente y rebotan
+- Tocar una bomba termina el juego
+
+## 🔄 Ciclo de Vida del Juego
+
+1. **Inicialización**: Se carga la configuración
+2. **Preload**: Se cargan todos los assets
+3. **Create**: Se inicializan los objetos del juego
+4. **Update Loop**: Se ejecuta continuamente:
+   - Verificar entrada del usuario
+   - Actualizar posiciones
+   - Verificar colisiones
+   - Actualizar animaciones
+   - Renderizar frame
+
+## 📚 Conceptos Avanzados para Explorar
+
+### Próximos Pasos de Aprendizaje:
+
+1. **Múltiples Escenas**: Menú principal, game over, niveles
+2. **Audio**: Efectos de sonido y música de fondo
+3. **Partículas**: Efectos visuales (explosiones, chispas)
+4. **Tweens**: Animaciones suaves de propiedades
+5. **Tilemaps**: Niveles creados con tiles
+6. **Save/Load**: Persistencia de datos
+7. **Mobile Input**: Controles táctiles
+8. **WebGL Shaders**: Efectos visuales avanzados
+
+### Motores de Físicas Alternativos:
+
+- **Matter.js**: Físicas más realistas y complejas
+- **P2**: Físicas 2D con más opciones que Arcade
+
+### Optimización:
+
+- **Object Pooling**: Reutilizar objetos en lugar de crear/destruir
+- **Texture Atlases**: Combinar múltiples imágenes en una sola
+- **Audio Sprites**: Combinar múltiples sonidos
+
+## 📖 Recursos Adicionales
+
+- [Documentación Oficial de Phaser 3](https://docs.phaser.io/)
+- [Ejemplos de Phaser 3](https://labs.phaser.io/)
+- [Tutorial Oficial de Phaser 3](https://phaser.io/tutorials/making-your-first-phaser-3-game)
+- [Phaser 3 API Reference](https://photonstorm.github.io/phaser3-docs/)
+
+## 🎯 Ejercicios Propuestos
+
+1. **Cambiar la velocidad del jugador** modificando los valores en `setVelocityX()`
+2. **Añadir más plataformas** creando nuevos elementos en el grupo `platforms`
+3. **Cambiar los colores** modificando `backgroundColor` y `setTint()`
+4. **Modificar la gravedad** cambiando el valor en la configuración de físicas
+5. **Añadir sonidos** cargando archivos de audio y reproduciéndolos en eventos
+6. **Crear nuevos tipos de coleccionables** con diferentes puntuaciones
+7. **Implementar vidas del jugador** en lugar de game over inmediato
+8. **Añadir power-ups** que modifiquen temporalmente las habilidades del jugador
+
+¡Experimenta con el código y aprende haciendo! 🚀
+
+---
+
+**¡Feliz desarrollo de juegos! 🎮✨**
