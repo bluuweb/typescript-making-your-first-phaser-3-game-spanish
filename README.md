@@ -34,18 +34,6 @@ src/
 
 ## 🔧 Conceptos Clave de Phaser 3
 
-| `public/style.css` | Global layout styles. |
-| `src/main.ts` | Application bootstrap. |
-| `src/game` | Folder containing the game code. |
-| `src/game/main.ts` | Game entry point: configures and starts the game. |
-| `src/game/scenes` | Folder with all Phaser game scenes. |
-
-## Handling Assets
-
-Vite supports loading assets via JavaScript module `import` statements.
-
-This template provides support for both embedding assets and also loading them from a static folder. To embed an asset, you can import it at the top of the JavaScript file you are using it in:
-
 ### 1. **Game Config** (Configuración del Juego)
 
 La configuración define las propiedades básicas de tu juego:
